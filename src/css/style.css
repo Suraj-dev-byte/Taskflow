@@ -1,0 +1,875 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer components {
+
+  /* TaskFlow interlocking geometric logo mark (pure CSS, no SVG) */
+  .logo-mark {
+    position: relative;
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .logo-mark::before,
+  .logo-mark::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.25rem;
+    height: 0.6875rem;
+    border: 2.5px solid #6366f1;
+    border-radius: 9999px;
+  }
+
+  .logo-mark::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .logo-mark::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+    box-shadow: 0 0 0 2px #ffffff;
+  }
+
+  /* Accessible mobile hamburger / close icon (pure CSS, no SVG) */
+  .hamburger {
+    position: relative;
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: currentColor;
+    transition: background-color 150ms ease;
+  }
+
+  .hamburger::before,
+  .hamburger::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 1.25rem;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: currentColor;
+    transition: transform 150ms ease, top 150ms ease;
+  }
+
+  .hamburger::before {
+    top: -6px;
+  }
+
+  .hamburger::after {
+    top: 6px;
+  }
+
+  [aria-expanded="true"] .hamburger {
+    background-color: transparent;
+  }
+
+  [aria-expanded="true"] .hamburger::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  [aria-expanded="true"] .hamburger::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .hamburger,
+    .hamburger::before,
+    .hamburger::after {
+      transition: none;
+    }
+  }
+
+  /* Scaled brand logo mark for the dashboard preview sidebar */
+  .logo-mark-sm {
+    transform: scale(0.7);
+    transform-origin: left center;
+  }
+
+  .logo-mark-sm::after {
+    box-shadow: 0 0 0 2px #111827;
+  }
+
+  /* Pure CSS feature outline icons (no SVG or path elements) */
+  .feature-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border-radius: 0.5rem;
+    background-color: #eef2ff;
+    color: #6366f1;
+  }
+
+  /* 1. Project Management — calendar frame */
+  .icon-project::before {
+    content: "";
+    width: 1rem;
+    height: 0.9375rem;
+    border: 1.75px solid currentColor;
+    border-top-width: 4px;
+    border-radius: 3px;
+  }
+
+  .icon-project::after {
+    content: "";
+    position: absolute;
+    top: 0.5625rem;
+    width: 0.5rem;
+    height: 3px;
+    border-left: 1.75px solid currentColor;
+    border-right: 1.75px solid currentColor;
+  }
+
+  /* 2. Task Tracking — rounded check square */
+  .icon-task::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    border: 1.75px solid currentColor;
+    border-radius: 4px;
+  }
+
+  .icon-task::after {
+    content: "";
+    position: absolute;
+    width: 0.4375rem;
+    height: 0.25rem;
+    border-bottom: 1.75px solid currentColor;
+    border-left: 1.75px solid currentColor;
+    transform: translateY(-1px) rotate(-45deg);
+  }
+
+  /* 3. Kanban Boards — 3 vertical columns */
+  .icon-kanban::before {
+    content: "";
+    width: 1rem;
+    height: 0.875rem;
+    border: 1.75px solid currentColor;
+    border-radius: 3px;
+    background-image: linear-gradient(to right,
+        transparent 30%,
+        currentColor 30%,
+        currentColor 39%,
+        transparent 39%,
+        transparent 61%,
+        currentColor 61%,
+        currentColor 70%,
+        transparent 70%);
+  }
+
+  /* 4. Progress Monitoring — clock ring */
+  .icon-progress::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    border: 1.75px solid currentColor;
+    border-radius: 9999px;
+  }
+
+  .icon-progress::after {
+    content: "";
+    position: absolute;
+    width: 0.25rem;
+    height: 0.3125rem;
+    border-bottom: 1.75px solid currentColor;
+    border-left: 1.75px solid currentColor;
+    transform: translate(1px, -1px);
+  }
+
+  /* 5. Activity Tracking — pulse bars */
+  .icon-activity::before {
+    content: "";
+    width: 1.0625rem;
+    height: 0.875rem;
+    background:
+      linear-gradient(currentColor, currentColor) 0% 60% / 2px 35% no-repeat,
+      linear-gradient(currentColor, currentColor) 33% 25% / 2px 75% no-repeat,
+      linear-gradient(currentColor, currentColor) 66% 50% / 2px 50% no-repeat,
+      linear-gradient(currentColor, currentColor) 100% 35% / 2px 65% no-repeat;
+  }
+
+  /* 6. Productivity — ascending chart bars */
+  .icon-productivity::before {
+    content: "";
+    width: 0.9375rem;
+    height: 0.875rem;
+    background:
+      linear-gradient(currentColor, currentColor) 0% 100% / 3px 45% no-repeat,
+      linear-gradient(currentColor, currentColor) 50% 100% / 3px 72% no-repeat,
+      linear-gradient(currentColor, currentColor) 100% 100% / 3px 100% no-repeat;
+    border-radius: 1px;
+  }
+
+  /* Step connector arrow on desktop (How It Works) */
+  @media (min-width: 1024px) {
+    .step-card:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      top: 50%;
+      right: -1.5rem;
+      transform: translate(50%, -50%);
+      font-size: 1rem;
+      font-weight: 500;
+      color: #9ca3af;
+      pointer-events: none;
+    }
+  }
+}
+
+/* Dashboard preview card: calm float with an occasional subtle tilt/nudge */
+@keyframes dashboard-nudge-float {
+  0%,
+  72%,
+  96%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  36% {
+    transform: translate3d(0, -5px, 0) rotate(0deg);
+  }
+  77% {
+    transform: translate3d(-3px, -1px, 0) rotate(-0.6deg);
+  }
+  81% {
+    transform: translate3d(3px, -2px, 0) rotate(0.6deg);
+  }
+  85% {
+    transform: translate3d(-2px, -1px, 0) rotate(-0.35deg);
+  }
+  89% {
+    transform: translate3d(1.5px, 0, 0) rotate(0.2deg);
+  }
+}
+
+section[aria-labelledby="hero-heading"] figure {
+  animation: dashboard-nudge-float 7s ease-in-out 1s infinite;
+  transform-origin: center center;
+}
+
+/* Smooth living background & micro-animations inside the hero dashboard preview */
+@keyframes dashboard-bg-flow {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(6%, 5%, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes sidebar-glow-pulse {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0.85;
+    transform: translate3d(0, 12%, 0);
+  }
+}
+
+@keyframes progress-breathe {
+  0%,
+  100% {
+    transform: scaleX(0.92);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes status-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* Mini dark navy sidebar soft breathing glow */
+section[aria-labelledby="hero-heading"] figure > div > div:first-child {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+section[aria-labelledby="hero-heading"] figure > div > div:first-child::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 25% 15%, rgba(99, 102, 241, 0.35), transparent 55%);
+  animation: sidebar-glow-pulse 8s ease-in-out infinite alternate;
+}
+
+section[aria-labelledby="hero-heading"] figure > div > div:first-child > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dashboard main area subtle drifting pastel aurora background */
+section[aria-labelledby="hero-heading"] figure > div > div:last-child {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+section[aria-labelledby="hero-heading"] figure > div > div:last-child::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(99, 102, 241, 0.14), transparent 42%),
+    radial-gradient(circle at 82% 72%, rgba(56, 189, 248, 0.12), transparent 40%),
+    radial-gradient(circle at 60% 18%, rgba(167, 139, 250, 0.12), transparent 36%);
+  animation: dashboard-bg-flow 12s ease-in-out infinite alternate;
+}
+
+section[aria-labelledby="hero-heading"] figure > div > div:last-child > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Translucent white backing so the drifting background shows delicately around cards */
+section[aria-labelledby="hero-heading"] figure ul:first-of-type > li,
+section[aria-labelledby="hero-heading"] figure ul:last-of-type > li > span:not(:first-child) {
+  background-color: rgba(255, 255, 255, 0.82);
+}
+
+/* Summary progress bars gentle breathing (GPU scaleX, no width animation) */
+section[aria-labelledby="hero-heading"] figure ul:first-of-type > li > span:nth-child(3) > span {
+  transform-origin: left center;
+  animation: progress-breathe 4.5s ease-in-out infinite;
+}
+section[aria-labelledby="hero-heading"] figure ul:first-of-type > li:nth-child(2) > span:nth-child(3) > span {
+  animation-delay: 0.8s;
+}
+section[aria-labelledby="hero-heading"] figure ul:first-of-type > li:nth-child(3) > span:nth-child(3) > span {
+  animation-delay: 1.6s;
+}
+
+/* Mini Kanban status dots subtle pulse */
+section[aria-labelledby="hero-heading"] figure ul:last-of-type > li > span:not(:first-child) > span:last-child > span:last-child {
+  animation: status-dot-pulse 3.2s ease-in-out infinite;
+}
+section[aria-labelledby="hero-heading"] figure ul:last-of-type > li:nth-child(2) > span:not(:first-child) > span:last-child > span:last-child {
+  animation-delay: 0.7s;
+}
+section[aria-labelledby="hero-heading"] figure ul:last-of-type > li:nth-child(3) > span:not(:first-child) > span:last-child > span:last-child {
+  animation-delay: 1.4s;
+}
+
+/* Feature cards ("Everything you need to ship faster"): subtle hover tilt + shiny sweep */
+@keyframes card-shine-sweep {
+  from {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+#features > ul > li {
+  position: relative;
+  overflow: hidden;
+  transform-origin: center center;
+  transition: transform 220ms ease, border-color 220ms ease;
+}
+
+#features > ul > li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(99, 102, 241, 0.16) 70%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+#features > ul > li:hover {
+  transform: translateY(-2px) rotate(var(--tilt-angle, 0.8deg));
+  border-color: #c7d2fe;
+}
+
+#features > ul > li:hover::after {
+  animation: card-shine-sweep 0.65s ease;
+}
+
+/* Slight left/right tilt angle variation per feature card */
+#features > ul > li:nth-child(1) { --tilt-angle: 0.8deg; }
+#features > ul > li:nth-child(2) { --tilt-angle: -0.9deg; }
+#features > ul > li:nth-child(3) { --tilt-angle: 0.7deg; }
+#features > ul > li:nth-child(4) { --tilt-angle: -1deg; }
+#features > ul > li:nth-child(5) { --tilt-angle: 0.85deg; }
+#features > ul > li:nth-child(6) { --tilt-angle: -0.75deg; }
+
+/* How It Works cards: same hover tilt + shiny sweep while preserving ::after arrows */
+@keyframes card-bg-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+#about > ol > li {
+  transform-origin: center center;
+  background-image: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.75) 48%,
+    rgba(99, 102, 241, 0.16) 56%,
+    transparent 68%
+  );
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+  transition: transform 220ms ease, border-color 220ms ease;
+}
+
+#about > ol > li:hover {
+  transform: translateY(-2px) rotate(var(--tilt-angle, 0.8deg));
+  border-color: #c7d2fe;
+  animation: card-bg-shine 0.65s ease;
+}
+
+#about > ol > li:nth-child(1) { --tilt-angle: 0.8deg; }
+#about > ol > li:nth-child(2) { --tilt-angle: -0.85deg; }
+#about > ol > li:nth-child(3) { --tilt-angle: 0.7deg; }
+
+/* CTA banner ("Bring Your Work Together."): ambient glow + subtle dot grid */
+@keyframes cta-glow-drift {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+#get-started > div {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: rgba(99, 102, 241, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 55px -20px rgba(15, 23, 42, 0.55);
+}
+
+/* Soft drifting indigo & sky ambient lights behind CTA content */
+#get-started > div::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 28% 35%, rgba(99, 102, 241, 0.34), transparent 42%),
+    radial-gradient(circle at 74% 68%, rgba(56, 189, 248, 0.16), transparent 40%),
+    radial-gradient(circle at 52% 15%, rgba(129, 140, 248, 0.18), transparent 36%);
+  animation: cta-glow-drift 10s ease-in-out infinite alternate;
+}
+
+/* Subtle architectural dot grid fading softly toward the edges */
+#get-started > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(203, 213, 225, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, #000 30%, transparent 80%);
+}
+
+#get-started > div > * {
+  position: relative;
+  z-index: 1;
+}
+
+#get-started > div > a {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+    0 8px 24px -6px rgba(99, 102, 241, 0.6);
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+#get-started > div > a:hover {
+  transform: translateY(-1px);
+}
+
+#get-started > div > a:active {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section[aria-labelledby="hero-heading"] figure,
+  section[aria-labelledby="hero-heading"] figure > div > div:first-child::before,
+  section[aria-labelledby="hero-heading"] figure > div > div:last-child::before,
+  section[aria-labelledby="hero-heading"] figure ul:first-of-type > li > span:nth-child(3) > span,
+  section[aria-labelledby="hero-heading"] figure ul:last-of-type > li > span:not(:first-child) > span:last-child > span:last-child,
+  #features > ul > li,
+  #features > ul > li:hover,
+  #features > ul > li:hover::after,
+  #about > ol > li,
+  #about > ol > li:hover,
+  #get-started > div::before,
+  #get-started > div > a,
+  #get-started > div > a:hover,
+  #get-started > div > a:active {
+    animation: none;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   TaskFlow Workspace App Icons (pure CSS, zero SVG/path elements)
+   Wrapped in @layer components so Tailwind utilities (e.g. .absolute) win.
+   ========================================================================== */
+
+@layer components {
+/* Weave gap matching dark navy sidebar background (#111827) */
+.logo-mark-dark::after {
+  box-shadow: 0 0 0 2px #111827;
+}
+
+/* Small CSS chevron for workspace selector */
+.css-chevron {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1.75px solid currentColor;
+  border-bottom: 1.75px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Shared sizing wrapper for sidebar & topbar outline icons */
+.ui-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+/* Dashboard grid icon */
+.ui-icon-dashboard::before {
+  content: "";
+  width: 0.9375rem;
+  height: 0.9375rem;
+  border: 1.6px solid currentColor;
+  border-radius: 3px;
+  background:
+    linear-gradient(currentColor, currentColor) 0% 38% / 100% 1.4px no-repeat,
+    linear-gradient(currentColor, currentColor) 45% 100% / 1.4px 62% no-repeat;
+}
+
+/* Folder icon (Projects) */
+.ui-icon-folder::before {
+  content: "";
+  width: 1rem;
+  height: 0.75rem;
+  margin-top: 2px;
+  border: 1.6px solid currentColor;
+  border-radius: 2px 3px 3px 3px;
+}
+
+.ui-icon-folder::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 1px;
+  width: 0.45rem;
+  height: 0.25rem;
+  border: 1.6px solid currentColor;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+}
+
+/* Settings gear icon (ring + center dot) */
+.ui-icon-settings::before {
+  content: "";
+  width: 0.9375rem;
+  height: 0.9375rem;
+  border: 2px dashed currentColor;
+  border-radius: 9999px;
+}
+
+.ui-icon-settings::after {
+  content: "";
+  position: absolute;
+  width: 0.375rem;
+  height: 0.375rem;
+  border: 1.6px solid currentColor;
+  border-radius: 9999px;
+}
+
+/* Search magnifier icon */
+.ui-icon-search::before {
+  content: "";
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border: 1.6px solid currentColor;
+  border-radius: 9999px;
+  transform: translate(-2px, -2px);
+}
+
+.ui-icon-search::after {
+  content: "";
+  position: absolute;
+  width: 0.35rem;
+  height: 1.6px;
+  background-color: currentColor;
+  border-radius: 9999px;
+  transform: translate(3.8px, 3.8px) rotate(45deg);
+}
+
+/* Notification bell icon */
+.ui-icon-bell::before {
+  content: "";
+  width: 0.8125rem;
+  height: 0.75rem;
+  border: 1.6px solid currentColor;
+  border-radius: 7px 7px 2px 2px;
+  transform: translateY(-1px);
+}
+
+.ui-icon-bell::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  width: 0.9375rem;
+  height: 1.6px;
+  background-color: currentColor;
+  box-shadow: 0 2.5px 0 -0.4px currentColor;
+  border-radius: 9999px;
+}
+
+/* Completed check-circle icon */
+.ui-icon-check-circle::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border: 1.7px solid currentColor;
+  border-radius: 9999px;
+}
+
+.ui-icon-check-circle::after {
+  content: "";
+  position: absolute;
+  width: 0.4375rem;
+  height: 0.25rem;
+  border-bottom: 1.7px solid currentColor;
+  border-left: 1.7px solid currentColor;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+/* Overdue alert-circle icon */
+.ui-icon-alert-circle::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border: 1.7px solid currentColor;
+  border-radius: 9999px;
+}
+
+.ui-icon-alert-circle::after {
+  content: "";
+  position: absolute;
+  width: 1.75px;
+  height: 0.375rem;
+  background-color: currentColor;
+  border-radius: 9999px;
+  transform: translateY(-2px);
+  box-shadow: 0 5.5px 0 0 currentColor;
+}
+
+/* Active sidebar item left indigo accent bar */
+.sidebar-active {
+  position: relative;
+}
+
+.sidebar-active::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: -0.75rem;
+  width: 3px;
+  border-radius: 0 9999px 9999px 0;
+  background-color: #6366f1;
+}
+
+/* Polished SaaS filter toolbar select controls (closed + open states) */
+.filter-select::-ms-expand {
+  display: none;
+}
+
+.filter-select option {
+  background-color: #ffffff;
+  color: #111827;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 0.625rem;
+}
+
+.filter-select option:checked {
+  background-color: #eef2ff;
+  color: #4338ca;
+  font-weight: 600;
+}
+
+.filter-chevron {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  border-bottom-right-radius: 1px;
+  transform: translateY(-65%) rotate(45deg);
+  transform-origin: center;
+  transition: transform 150ms ease, color 150ms ease;
+  pointer-events: none;
+}
+
+/* Progressive enhancement: customizable native <select> dropdown menu (Chromium 135+) */
+@supports (appearance: base-select) {
+  .filter-select,
+  .filter-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .filter-select {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.25rem;
+  }
+
+  /* Avoid duplicate native chevron — keep the single .filter-chevron */
+  .filter-select::picker-icon {
+    display: none;
+  }
+
+  /* Flip custom chevron smoothly when the native menu is open */
+  label:has(.filter-select:open) .filter-chevron {
+    transform: translateY(-25%) rotate(225deg);
+    color: #4f46e5;
+  }
+
+  .filter-select::picker(select) {
+    margin-top: 0.375rem;
+    min-width: max(100%, 11.5rem);
+    padding: 0.375rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.625rem;
+    background-color: #ffffff;
+    box-shadow:
+      0 12px 28px -6px rgba(17, 24, 39, 0.14),
+      0 2px 6px -2px rgba(17, 24, 39, 0.06);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 140ms ease,
+      transform 140ms ease,
+      overlay 140ms allow-discrete,
+      display 140ms allow-discrete;
+  }
+
+  .filter-select:open::picker(select) {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @starting-style {
+    .filter-select:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  .filter-select option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .filter-select option:hover,
+  .filter-select option:focus-visible {
+    background-color: #f3f4f6;
+    color: #111827;
+    outline: none;
+  }
+
+  .filter-select option:checked {
+    background-color: #eef2ff;
+    color: #4338ca;
+    font-weight: 600;
+  }
+
+  .filter-select option::checkmark {
+    order: 2;
+    color: #4f46e5;
+    font-size: 0.8rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .filter-chevron,
+    .filter-select::picker(select),
+    .filter-select option {
+      transition: none;
+    }
+  }
+}
+}
