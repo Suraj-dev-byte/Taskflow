@@ -1,5 +1,5 @@
 
-function dashboard() {
+export function dashboard() {
   const mainContent = document.getElementById('main-content').innerHTML = `
   <header class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>

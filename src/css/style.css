@@ -872,4 +872,86 @@ section[aria-labelledby="hero-heading"] figure ul:last-of-type > li:nth-child(3)
     }
   }
 }
+
+/* Activity timeline vertical connector line and pure-CSS icons (no SVG/path) */
+.timeline-list {
+  position: relative;
+}
+
+.timeline-list::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: 0.96875rem;
+  width: 1px;
+  background-color: #e5e7eb;
+}
+
+.ui-icon-download::before {
+  content: "";
+  width: 0.875rem;
+  height: 0.375rem;
+  margin-top: 0.5rem;
+  border: 1.6px solid currentColor;
+  border-top: 0;
+  border-radius: 0 0 2px 2px;
+}
+
+.ui-icon-download::after {
+  content: "";
+  position: absolute;
+  top: 0.125rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg);
+  box-shadow: inset -1.6px -1.6px 0 transparent;
+}
+
+.ui-icon-flag::before {
+  content: "";
+  position: absolute;
+  left: 0.28rem;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  width: 1.6px;
+  background-color: currentColor;
+  border-radius: 9999px;
+}
+
+.ui-icon-flag::after {
+  content: "";
+  position: absolute;
+  left: 0.34rem;
+  top: 0.22rem;
+  width: 0.5rem;
+  height: 0.4rem;
+  border: 1.6px solid currentColor;
+  border-left: 0;
+  border-radius: 0 2px 2px 0;
+}
+
+.ui-icon-comment::before {
+  content: "";
+  width: 0.875rem;
+  height: 0.72rem;
+  border: 1.6px solid currentColor;
+  border-radius: 9999px;
+  transform: translateY(-1px);
+}
+
+.ui-icon-comment::after {
+  content: "";
+  position: absolute;
+  bottom: 0.18rem;
+  left: 0.32rem;
+  width: 0.25rem;
+  height: 0.25rem;
+  background-color: #f3f4f6;
+  border-left: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(-20deg);
+}
 }
