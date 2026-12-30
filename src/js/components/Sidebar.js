@@ -3,7 +3,7 @@
 
 export function sidebar() {
   const sidebar = document.querySelector('nav').innerHTML = `
- <ul class="space-y-1">
+ <ul class="space-y-1 navLinksContainer">
           <li>
             <a href="#/dashboard" aria-current="page"
               class="sidebar-active flex min-h-[42px] items-center gap-3 rounded-lg bg-white/10 px-3 text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#818CF8]">

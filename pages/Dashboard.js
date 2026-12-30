@@ -275,5 +275,4 @@ export function dashboard() {
         </div>
       </div>
   `
-  console.log(mainContent);
 }
