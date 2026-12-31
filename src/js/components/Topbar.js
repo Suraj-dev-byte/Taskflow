@@ -1,5 +1,7 @@
 
+
 export function topbar() {
+  const currentPath = location.hash.replace('#/', '')
   const header = document.querySelector('header').innerHTML = `
      <!-- Left: Mobile Toggle & Breadcrumb -->
       <div class="flex min-w-0 items-center gap-3">
@@ -18,7 +20,7 @@ export function topbar() {
           <ol class="flex items-center gap-2 text-sm">
             <li class="hidden truncate text-[#6B7280] sm:block">My Workspace</li>
             <li aria-hidden="true" class="hidden text-[#9CA3AF] sm:block">/</li>
-            <li aria-current="page" class="truncate font-semibold text-[#111827]">Dashboard</li>
+            <li aria-current="page" class="truncate font-semibold text-[#111827]">${currentPath.charAt(0).toUpperCase() + currentPath.slice(1)}</li>
           </ol>
         </nav>
       </div>
@@ -120,3 +122,4 @@ export function topbarHamburgerMenu() {
     if (event.matches) setSidebarOpen(false);
   });
 }
+
